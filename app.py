@@ -248,7 +248,7 @@ def prompt_int(msg: str) -> int:
         try:
             return int(s)
         except ValueError:
-            print("❌ Skriv ett heltal.")
+            print(" Skriv ett heltal.")
 
 
 def prompt_date(msg: str) -> str:
@@ -258,7 +258,7 @@ def prompt_date(msg: str) -> str:
             datetime.strptime(s, "%Y-%m-%d")
             return s
         except ValueError:
-            print("❌ Format: YYYY-MM-DD (ex: 2026-02-01)")
+            print(" Format: YYYY-MM-DD (ex: 2026-02-01)")
 
 
 def prompt_datetime(msg: str) -> str:
@@ -268,7 +268,7 @@ def prompt_datetime(msg: str) -> str:
             datetime.strptime(s, "%Y-%m-%d %H:%M:%S")
             return s
         except ValueError:
-            print("❌ Format: YYYY-MM-DD HH:MM:SS (ex: 2026-02-01 06:00:00)")
+            print(" Format: YYYY-MM-DD HH:MM:SS (ex: 2026-02-01 06:00:00)")
 
 
 def print_active_user(user):
@@ -315,19 +315,19 @@ def main():
                 email = input("Email: ").strip()
                 user = get_user_by_email(email)
                 if not user:
-                    print("❌ Ingen användare hittades.")
+                    print(" Ingen användare hittades.")
                 else:
                     active_user = user
                     print_active_user(active_user)
 
             elif choice == "3":
                 if not active_user:
-                    print("❌ Välj en användare först (meny 2).")
+                    print(" Välj en användare först (meny 2).")
                     continue
                 print_active_user(active_user)
                 card = get_driver_card(active_user["userID"])
                 if not card:
-                    print("ℹ️ Ingen driver_card hittades för användaren.")
+                    print("ℹ Ingen driver_card hittades för användaren.")
                 else:
                     print("\n--- DRIVER CARD ---")
                     print(f"card_number: {card['card_number']}")
@@ -337,7 +337,7 @@ def main():
 
             elif choice == "4":
                 if not active_user:
-                    print("❌ Välj en användare först (meny 2).")
+                    print(" Välj en användare först (meny 2).")
                     continue
                 print_active_user(active_user)
                 sessions = get_driving_history(active_user["userID"])
@@ -348,7 +348,7 @@ def main():
 
             elif choice == "5":
                 if not active_user:
-                    print("❌ Välj en användare först (meny 2).")
+                    print(" Välj en användare först (meny 2).")
                     continue
                 print_active_user(active_user)
                 vehicle_id = prompt_int("vehicleID (ex 1): ")
@@ -358,12 +358,12 @@ def main():
                 status = input("status (avslutad/pauserad/aktiv) [avslutad]: ").strip() or "avslutad"
 
                 new_id = add_driving_session(active_user["userID"], vehicle_id, start_tid, slut_tid, distance_km, status)
-                print(f"✅ Ny session skapad: sessionID={new_id}")
-                print("ℹ️ Trigger i DB räknar körtid automatiskt och skapar violation/event om > 9h.")
+                print(f" Ny session skapad: sessionID={new_id}")
+                print("ℹ  Trigger i DB räknar körtid automatiskt och skapar violation/event om > 9h.")
 
             elif choice == "6":
                 if not active_user:
-                    print("❌ Välj en användare först (meny 2).")
+                    print(" Välj en användare först (meny 2).")
                     continue
                 print_active_user(active_user)
                 vios = get_violations_for_user(active_user["userID"])
@@ -374,13 +374,13 @@ def main():
 
             elif choice == "7":
                 if not active_user:
-                    print("❌ Välj en användare först (meny 2).")
+                    print(" Välj en användare först (meny 2).")
                     continue
                 print_active_user(active_user)
                 from_date = prompt_date("Från datum (YYYY-MM-DD): ")
                 to_date = prompt_date("Till datum (YYYY-MM-DD): ")
                 hours = get_total_hours_for_period(active_user["userID"], from_date, to_date)
-                print(f"✅ Total körtid: {hours} timmar (SQL FUNCTION total_kortid_seconds)")
+                print(f" Total körtid: {hours} timmar (SQL FUNCTION total_kortid_seconds)")
 
             elif choice == "8":
                 from_date = prompt_date("Från datum (YYYY-MM-DD): ")
@@ -392,7 +392,7 @@ def main():
 
             elif choice == "9":
                 if not active_user:
-                    print("❌ Välj en användare först (meny 2).")
+                    print(" Välj en användare först (meny 2).")
                     continue
                 print_active_user(active_user)
                 logs = get_activity_logs(active_user["userID"])
@@ -403,13 +403,13 @@ def main():
 
             elif choice == "10":
                 if not active_user:
-                    print("❌ Välj en användare först (meny 2).")
+                    print(" Välj en användare först (meny 2).")
                     continue
                 print_active_user(active_user)
 
                 activity = input("activity (DRIVE/REST/OTHER): ").strip().upper()
                 if activity not in ("DRIVE", "REST", "OTHER"):
-                    print("❌ activity måste vara DRIVE, REST eller OTHER.")
+                    print(" activity måste vara DRIVE, REST eller OTHER.")
                     continue
 
                 vehicle_raw = input("vehicleID (valfritt, Enter för NULL): ").strip()
@@ -420,11 +420,11 @@ def main():
                 notes = input("notes (valfritt): ").strip()
 
                 new_id = add_activity_log(active_user["userID"], vehicle_id, start_tid, slut_tid, activity, "MANUAL", notes)
-                print(f"✅ Ny aktivitet skapad: logID={new_id}")
+                print(f" Ny aktivitet skapad: logID={new_id}")
 
             elif choice == "11":
                 if not active_user:
-                    print("❌ Välj en användare först (meny 2).")
+                    print(" Välj en användare först (meny 2).")
                     continue
                 print_active_user(active_user)
                 only_unresolved = input("Endast olösta? (j/n) [j]: ").strip().lower()
@@ -439,26 +439,26 @@ def main():
                 event_id = prompt_int("Skriv eventID att markera som resolved: ")
                 changed = resolve_event(event_id)
                 if changed == 0:
-                    print("❌ Inget event uppdaterades (fel eventID?).")
+                    print(" Inget event uppdaterades (fel eventID?).")
                 else:
-                    print("✅ Event markerat som resolved.")
+                    print(" Event markerat som resolved.")
 
             elif choice == "13":
                 days = prompt_int("Skapa CARD_EXPIRY_SOON events för kort som går ut inom (dagar): ")
                 generate_card_expiry_events(days)
-                print("✅ Events genererade.")
+                print(" Events genererade.")
 
             elif choice == "0":
                 print("Hej då!")
                 break
 
             else:
-                print("❌ Ogiltigt val.")
+                print(" Ogiltigt val.")
 
         except Error as e:
-            print("❌ Databasfel:", e)
+            print(" Databasfel:", e)
         except Exception as e:
-            print("❌ Fel:", e)
+            print(" Fel:", e)
 
 
 if __name__ == "__main__":

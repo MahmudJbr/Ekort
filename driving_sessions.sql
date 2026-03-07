@@ -1,0 +1,1 @@
+SELECT * FROM eforarkort.driving_sessions;
