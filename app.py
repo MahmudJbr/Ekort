@@ -86,9 +86,9 @@ def add_driving_session(user_id: int, vehicle_id: int, start_tid: str, slut_tid:
     """
     INSERT körpass.
     Trigger i DB:
-      - räknar körtid
-      - skapar violation om > 9h
-      - skapar event när violation skapas
+    - räknar körtid
+    - skapar violation om > 9h
+    - skapar event när violation skapas
     """
     sql = """
     INSERT INTO driving_sessions (userID, vehicleID, startTid, slutTid, `sträcka`, status)

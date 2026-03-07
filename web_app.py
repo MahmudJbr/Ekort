@@ -5,9 +5,9 @@ app = Flask(__name__)
 app.secret_key = "dev-secret-change-me"  # för session cookies (demo)
 
 DB_CONFIG = {
-    "host": "localhost",
+    "host": "127.0.0.1",
     "user": "eforarkort_user",
-    "password": "EttProjektLosenord!",
+    "password": "ADALLA1234",
     "database": "eforarkort",
     "port": 3306
 }
@@ -97,8 +97,8 @@ def dashboard():
 
     stats = query_one("""
         SELECT
-          COUNT(*) AS sessions_count,
-          COALESCE(SUM(`sträcka`), 0) AS total_km
+        COUNT(*) AS sessions_count,
+        COALESCE(SUM(`sträcka`), 0) AS total_km
         FROM driving_sessions
         WHERE userID=%s AND status='avslutad'
     """, (user["userID"],))
@@ -122,8 +122,8 @@ def sessions_page():
     user = current_user()
     sessions_list = query_all("""
         SELECT 
-          ds.sessionID, ds.startTid, ds.slutTid, ds.`körtid`, ds.`sträcka`, ds.status,
-          v.registreringsnummer, v.fordonstyp, v.fabrikat
+        ds.sessionID, ds.startTid, ds.slutTid, ds.`körtid`, ds.`sträcka`, ds.status,
+        v.registreringsnummer, v.fordonstyp, v.fabrikat
         FROM driving_sessions ds
         LEFT JOIN vehicles v ON v.vehicleID = ds.vehicleID
         WHERE ds.userID=%s
@@ -166,9 +166,9 @@ def violations_page():
     user = current_user()
     vios = query_all("""
         SELECT
-          vio.violationID, vio.violationstyp, vio.detaljer, vio.datum,
-          ds.startTid, ds.slutTid, ds.`körtid`,
-          v.registreringsnummer
+        vio.violationID, vio.violationstyp, vio.detaljer, vio.datum,
+        ds.startTid, ds.slutTid, ds.`körtid`,
+        v.registreringsnummer
         FROM violations vio
         LEFT JOIN driving_sessions ds ON ds.sessionID = vio.sessionID
         LEFT JOIN vehicles v ON v.vehicleID = ds.vehicleID
